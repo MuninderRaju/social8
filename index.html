@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Paper-2 Social History - Part 8</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #eceff1; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #455a64, #78909c); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #cfd8dc; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #b0bec5; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #455a64; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #f5f7f8; border-color: #455a64; }
+        #submit-btn { width: 100%; padding: 15px; background: #455a64; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #455a64; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 20px; text-align: center; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Paper-2: Social Studies (History)</h1>
+        <p>Part 8: బ్రిటిష్ పాలన - సామాజిక సంస్కరణలు - 1857 తిరుగుబాటు</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #37474f; font-size: 1.2rem;">Time: 30:00</div>
+        <div id="q-counter">ప్రశ్నలు: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2 style="color: #455a64;">History Part 8 Completed!</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Quiz</button>
+    </div>
+
+    <div class="footer">
+        <p><strong>Prepared by: A Muninder Raju</strong></p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "ఈస్ట్ ఇండియా కంపెనీ స్థాపించబడిన సంవత్సరం? | In which year was the East India Company established?", options: ["1498", "1600 | 1600", "1757", "1857"], correct: 1 },
+        { q: "భారతదేశానికి సముద్ర మార్గాన్ని కనుగొన్న వాస్కోడిగామా ఏ దేశస్థుడు? | Which country did Vasco da Gama belong to?", options: ["ఫ్రాన్స్", "బ్రిటన్", "పోర్చుగల్ | Portugal", "డచ్"], correct: 2 },
+        { q: "ప్లాసీ యుద్ధం (Battle of Plassey) ఏ సంవత్సరంలో జరిగింది? | In which year did the Battle of Plassey take place?", options: ["1757 | 1757", "1764", "1857", "1526"], correct: 0 },
+        { q: "బ్రిటిష్ వారి 'రాజ్యసంక్రమణ సిద్ధాంతం' (Doctrine of Lapse) ను ప్రవేశపెట్టినది ఎవరు? | Who introduced the Doctrine of Lapse?", options: ["లార్డ్ వెల్లస్లీ", "లార్డ్ డల్హౌసీ | Lord Dalhousie", "లార్డ్ కర్జన్", "లార్డ్ విలియం బెంటింక్"], correct: 1 },
+        { q: "1857 తిరుగుబాటు ఎక్కడ ప్రారంభమైంది? | Where did the 1857 revolt start?", options: ["మీరట్ | Meerut", "ఢిల్లీ", "ఝాన్సీ", "బారక్‌పూర్"], correct: 0 },
+        { q: "1857 తిరుగుబాటులో మొదటి అమరవీరుడు ఎవరు? | Who was the first martyr of the 1857 revolt?", options: ["నానా సాహెబ్", "తాంతియా తోపే", "మంగల్ పాండే | Mangal Pandey", "బహదూర్ షా జఫర్"], correct: 2 },
+        { q: "'ఆధునిక భారత పునరుజ్జీవన పితామహుడు' అని ఎవరిని అంటారు? | Who is known as the Father of Modern Indian Renaissance?", options: ["స్వామి వివేకానంద", "రాజా రామ్మోహన్ రాయ్ | Raja Ram Mohan Roy", "ఈశ్వరచంద్ర విద్యాసాగర్", "జ్యోతిబా ఫూలే"], correct: 1 },
+        { q: "బ్రహ్మ సమాజాన్ని స్థాపించినది ఎవరు? | Who founded the Brahmo Samaj?", options: ["రాజా రామ్మోహన్ రాయ్ | Raja Ram Mohan Roy", "దయానంద సరస్వతి", "కేశవచంద్ర సేన్", "దేవేంద్రనాథ్ ఠాగూర్"], correct: 0 },
+        { q: "సతీ సహగమన నిషేధ చట్టం (1829) చేయడంలో సహకరించిన సంస్కర్త? | Reformer who helped abolish Sati?", options: ["రాజా రామ్మోహన్ రాయ్ | Raja Ram Mohan Roy", "వివేకానందుడు", "కందుకూరి", "మహాత్మా గాంధీ"], correct: 0 },
+        { q: "ఆర్య సమాజాన్ని స్థాపించినది ఎవరు? | Who founded the Arya Samaj?", options: ["స్వామి వివేకానంద", "స్వామి దయానంద సరస్వతి | Dayananda Saraswati", "జ్యోతిబా ఫూలే", "రామ్మోహన్ రాయ్"], correct: 1 },
+        { q: "'వేదాలకు మరలిపోండి' (Go back to Vedas) అని పిలుపునిచ్చినది? | Who gave the call 'Go back to Vedas'?", options: ["వివేకానందుడు", "దయానంద సరస్వతి | Dayananda Saraswati", "రాధాకృష్ణన్", "శంకరాచార్యులు"], correct: 1 },
+        { q: "రామకృష్ణ మిషన్ ను స్థాపించినది ఎవరు? | Who founded the Ramakrishna Mission?", options: ["రామకృష్ణ పరమహంస", "స్వామి వివేకానంద | Swami Vivekananda", "అరవిందో ఘోష్", "అనీబిసెంట్"], correct: 1 },
+        { q: "సత్య శోధక సమాజాన్ని స్థాపించినది ఎవరు? | Who founded the Satya Shodhak Samaj?", options: ["డా. బి.ఆర్. అంబేద్కర్", "జ్యోతిబా ఫూలే | Jyotirao Phule", "నారాయణ గురు", "పెరియార్ రామస్వామి"], correct: 1 },
+        { q: "తెలంగాణ/ఆంధ్రలో వితంతు పునర్వివాహాల కోసం కృషి చేసిన సంస్కర్త? | Reformer who worked for widow remarriages in Andhra/Telangana?", options: ["కందుకూరి వీరేశలింగం | Kandukuri Veeresalingam", "గురజాడ అప్పారావు", "గిడుగు రామమూర్తి", "సురవరం ప్రతాపరెడ్డి"], correct: 0 },
+        { q: "1857 తిరుగుబాటుకు తక్షణ కారణం ఏమిటి? | Immediate cause of the 1857 revolt?", options: ["రాజ్యసంక్రమణ సిద్ధాంతం", "కొవ్వు పూసిన తూటాలు | Greased cartridges", "ఆంగ్ల విద్యా విధానం", "రైతువారి పద్ధతి"], correct: 1 },
+        { q: "ఝాన్సీ తిరుగుబాటును నడిపించిన వీరనారి? | Who led the revolt in Jhansi?", options: ["బేగం హజ్రత్ మహల్", "రాణి లక్ష్మీబాయి | Rani Lakshmi Bai", "అహల్యా బాయి", "చెన్నమ్మ"], correct: 1 },
+        { q: "1857 తిరుగుబాటు సమయంలో మొఘల్ చక్రవర్తి ఎవరు? | Who was the Mughal emperor during the 1857 revolt?", options: ["అక్బర్-II", "బహదూర్ షా జఫర్ | Bahadur Shah Zafar", "షా ఆలం", "ఔరంగజేబు"], correct: 1 },
+        { q: "బ్రిటిష్ వారు ప్రవేశపెట్టిన 'శాశ్వత శిస్తు నిర్ణయ పద్ధతి' (Permanent Settlement) ఎక్కడ ప్రారంభమైంది?", options: ["మద్రాస్", "బాంబే", "బెంగాల్ | Bengal", "పంజాబ్"], correct: 2 },
+        { q: "భారతదేశంలో రైల్వేలను (1853) ప్రవేశపెట్టిన గవర్నర్ జనరల్? | Governor General who introduced Railways in India?", options: ["లార్డ్ క్యానింగ్", "లార్డ్ డల్హౌసీ | Lord Dalhousie", "లార్డ్ లిట్టన్", "లార్డ్ రిప్పన్"], correct: 1 },
+        { q: "దివ్యజ్ఞాన సమాజం (Theosophical Society) ప్రధాన కేంద్రం ఎక్కడ ఉంది? | HQ of Theosophical Society in India?", options: ["అడయార్ (మద్రాస్) | Adyar", "బెంగళూరు", "కోల్‌కతా", "ముంబై"], correct: 0 },
+        { q: "అలీఘర్ ఉద్యమాన్ని ప్రారంభించినది ఎవరు? | Who started the Aligarh Movement?", options: ["మౌలానా ఆజాద్", "సర్ సయ్యద్ అహ్మద్ ఖాన్ | Sir Sayyid Ahmad Khan", "మహమ్మద్ అలీ జిన్నా", "ముహమ్మద్ ఇక్బాల్"], correct: 1 },
+        { q: "1857 తిరుగుబాటును 'ప్రథమ భారత స్వాతంత్ర్య సంగ్రామం' అని పిలిచినది? | Who called the 1857 revolt 'The First War of Independence'?", options: ["వి.డి. సావర్కర్ | V.D. Savarkar", "జవహర్ లాల్ నెహ్రూ", "మహాత్మా గాంధీ", "సుభాష్ చంద్రబోస్"], correct: 0 },
+        { q: "బ్రిటిష్ పార్లమెంట్ 'విక్టోరియా మహారాణి ప్రకటన' ఏ సంవత్సరంలో చేసింది? | Queen Victoria's Proclamation year?", options: ["1857", "1858 | 1858", "1861", "1875"], correct: 1 },
+        { q: "1857 తిరుగుబాటు విఫలం కావడానికి ప్రధాన కారణం? | Main reason for the failure of the 1857 revolt?", options: ["నాయకత్వ లోపం", "సరైన ప్రణాళిక లేకపోవడం", "ఆధునిక ఆయుధాలు లేకపోవడం", "పైవన్నీ | All the above"], correct: 3 },
+        { q: "గులాంగిరి (Gulamgiri) పుస్తకాన్ని రచించినది ఎవరు? | Who wrote the book 'Gulamgiri'?", options: ["డా. బి.ఆర్. అంబేద్కర్", "జ్యోతిబా ఫూలే | Jyotirao Phule", "పెరియార్", "నారాయణ గురు"], correct: 1 },
+        { q: "బ్రిటిష్ వారి 'సైన్య సహకార పద్ధతి' (Subsidiary Alliance) ను ప్రవేశపెట్టినది? | Who introduced the Subsidiary Alliance?", options: ["లార్డ్ వెల్లస్లీ | Lord Wellesley", "లార్డ్ క్యానింగ్", "లార్డ్ కార్న్ వాలిస్", "లార్డ్ హేస్టింగ్స్"], correct: 0 },
+        { q: "కాన్పూర్ లో 1857 తిరుగుబాటుకు నాయకత్వం వహించినది? | Who led the 1857 revolt in Kanpur?", options: ["నానా సాహెబ్ | Nana Saheb", "బేగం హజ్రత్ మహల్", "కున్వర్ సింగ్", "మౌల్వీ అహ్మదుల్లా"], correct: 0 },
+        { q: "భారతదేశపు మొదటి వైస్రాయ్ ఎవరు? | Who was the first Viceroy of India?", options: ["లార్డ్ డల్హౌసీ", "లార్డ్ క్యానింగ్ | Lord Canning", "లార్డ్ మౌంట్ బాటన్", "లార్డ్ మేయో"], correct: 1 },
+        { q: "వివేకానందుడు చికాగోలో ప్రపంచ మత మహాసభలలో పాల్గొన్న సంవత్సరం? | Year of Vivekananda's Chicago speech?", options: ["1890", "1893 | 1893", "1897", "1900"], correct: 1 },
+        { q: "స్త్రీ విద్య కోసం పోరాడిన సామాజిక సంస్కర్త (మహారాష్ట్ర)? | Social reformer who fought for women's education in Maharashtra?", options: ["సావిత్రిబాయి ఫూలే | Savitribai Phule", "సరోజినీ నాయుడు", "దుర్గాబాయి దేశ్ ముఖ్", "అనీబిసెంట్"], correct: 0 }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${index + 1}. ${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Q ${index + 1}:</strong> ${q.q}</p>
+                <p>మీ సమాధానం: ${userAns === -1 ? 'గుర్తించలేదు' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">సరైన సమాధానం: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
